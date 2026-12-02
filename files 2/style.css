@@ -1,0 +1,145 @@
+/* ===== Variables ===== */
+:root {
+  --bg: #f3f6fa;
+  --ink: #0f2340;
+  --muted: #51627a;
+  --cobalt: #1f4fd8;
+  --yellow: #ffd23f;
+  --line: #d3dce8;
+  --white: #ffffff;
+  --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --text: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--bg);
+}
+a { color: var(--cobalt); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+/* ===== Navigation ===== */
+.nav {
+  background: var(--ink);
+  position: sticky; top: 0; z-index: 10;
+}
+.nav-inner {
+  max-width: 1040px; margin: 0 auto; padding: 0 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .5rem;
+}
+.logo {
+  font-family: var(--display); font-weight: 700; font-size: 1.4rem;
+  color: var(--white); text-decoration: none; padding: .8rem 0;
+}
+.nav ul { list-style: none; display: flex; gap: .25rem; }
+.nav a.link {
+  display: block; padding: 1rem .9rem;
+  font-family: var(--display); font-weight: 600; font-size: 1.15rem;
+  color: #c7d3e6; text-decoration: none;
+  border-bottom: 4px solid transparent;
+}
+.nav a.link:hover { color: var(--white); }
+.nav a.link[aria-current="page"] { color: var(--white); border-bottom-color: var(--yellow); }
+
+/* ===== Hero : couloirs de piste ===== */
+.hero {
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 46px, rgba(255,255,255,.14) 46px 48px),
+    var(--cobalt);
+  color: var(--white);
+  padding: 4.5rem 1.5rem 5rem;
+}
+.hero-inner { max-width: 1040px; margin: 0 auto; }
+.hero h1 {
+  font-family: var(--display); font-weight: 800;
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  line-height: .95; letter-spacing: -.01em;
+  max-width: 14ch;
+}
+.hero p { margin-top: 1.25rem; max-width: 36rem; font-size: 1.25rem; color: #e3ebff; }
+
+/* Dossard (élément mémorable de l'index) */
+.bib {
+  display: inline-block; background: var(--white); color: var(--ink);
+  padding: .9rem 1.6rem 1rem; margin-bottom: 1.75rem;
+  border-radius: 4px; transform: rotate(-2deg);
+  box-shadow: 0 0 0 3px var(--ink) inset;
+}
+.bib small { display: block; font-family: var(--display); font-weight: 600; font-size: 1rem; color: var(--muted); }
+.bib strong { font-family: var(--display); font-weight: 800; font-size: 2.6rem; line-height: 1; }
+
+/* ===== Contenu ===== */
+main { padding-bottom: 4rem; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+section { padding-top: 3.5rem; }
+h2 {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.05;
+  margin-bottom: 1rem;
+}
+h3 { font-family: var(--display); font-weight: 700; font-size: 1.5rem; margin-bottom: .25rem; }
+p + p { margin-top: 1rem; }
+.lead { max-width: 40rem; color: var(--muted); }
+
+.grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 1.5rem; }
+.panel { background: var(--white); border-left: 6px solid var(--cobalt); padding: 1.5rem; }
+.panel.alt { border-left-color: var(--yellow); }
+.panel p { color: var(--muted); font-size: 1rem; }
+
+/* Fiche d'identité */
+.identity { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 1.5rem; background: var(--white); }
+.identity div { display: grid; grid-template-columns: 9rem 1fr; padding: 1rem 1.5rem; border-bottom: 1px solid var(--line); }
+.identity div:last-child { border-bottom: 0; }
+.identity dt { font-family: var(--display); font-weight: 700; color: var(--muted); font-size: 1.15rem; }
+.identity dd { font-weight: 600; }
+
+/* Chiffres clés */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.fact { background: var(--ink); color: var(--white); padding: 1.25rem; }
+.fact strong { display: block; font-family: var(--display); font-weight: 800; font-size: 2.6rem; line-height: 1; color: var(--yellow); }
+.fact span { font-size: 1rem; color: #c7d3e6; }
+
+/* Parcours */
+.route { margin-top: 1.5rem; display: grid; gap: .75rem; }
+.route li { list-style: none; background: var(--white); padding: 1rem 1.25rem; display: flex; justify-content: space-between; gap: 1rem; border-left: 6px solid var(--cobalt); }
+.route li b { font-family: var(--display); font-size: 1.25rem; }
+
+/* Programme : frise chronologique */
+.timeline { list-style: none; margin-top: 2rem; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 5.4rem; top: .5rem; bottom: .5rem; width: 3px; background: var(--line); }
+.timeline li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 2rem; padding-bottom: 1.75rem; position: relative; }
+.timeline li::before {
+  content: ""; position: absolute; left: 4.95rem; top: .55rem;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--white); border: 3px solid var(--cobalt);
+}
+.timeline li.start::before { background: var(--yellow); border-color: var(--ink); }
+.timeline time { font-family: var(--display); font-weight: 800; font-size: 1.6rem; line-height: 1.2; }
+.timeline p { color: var(--muted); font-size: 1rem; }
+
+/* Navigation entre pages */
+.pager { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 3rem; }
+.btn {
+  display: inline-block; font-family: var(--display); font-weight: 700; font-size: 1.25rem;
+  background: var(--yellow); color: var(--ink); text-decoration: none;
+  padding: .7rem 1.5rem; border-radius: 3px;
+}
+.btn:hover { background: var(--ink); color: var(--white); }
+.btn.ghost { background: transparent; box-shadow: 0 0 0 2px var(--ink) inset; }
+
+footer { background: var(--ink); color: #c7d3e6; text-align: center; padding: 1.75rem 1.5rem; font-size: .95rem; }
+
+/* ===== Mobile ===== */
+@media (max-width: 600px) {
+  .identity div { grid-template-columns: 1fr; }
+  .timeline::before { left: 4.9rem; }
+  .timeline li { gap: 1.5rem; }
+  .timeline li::before { left: 4.45rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
